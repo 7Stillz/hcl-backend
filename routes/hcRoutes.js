@@ -25,3 +25,7 @@ hcRoutes.put('/:id/examen-general', hcController.updateGeneralExam);
 // --- RUTAS DE EXAMEN REGIONAL (CABEZA, ATM, CUELLO) ---
 hcRoutes.get('/:id/examen-regional', hcController.getRegionalExam);
 hcRoutes.put('/:id/examen-regional', hcController.updateRegionalExam);
+
+// --- RUTAS DE EXAMEN CLÍNICO DE LA BOCA ---
+hcRoutes.get('/:id/examen-boca', hcController.getExamBoca);
+hcRoutes.put('/:id/examen-boca', hcController.updateExamBoca);

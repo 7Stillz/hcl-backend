@@ -183,4 +183,29 @@ export class HcController {
       res.status(500).json({ error: 'Error al guardar el examen regional' });
     }
   };
+
+  // --- MÉTODOS EXAMEN BOCA ---
+
+  getExamBoca = async (req, res) => {
+    const { id } = req.params;
+    try {
+      const exam = await this.HcModel.getExamBoca(id);
+      res.status(200).json(exam || {});
+    } catch (error) {
+      res.status(500).json({ error: 'Error al obtener el examen de boca' });
+    }
+  };
+
+  updateExamBoca = async (req, res) => {
+    const { id } = req.params;
+    const data = req.body;
+    try {
+      await this.HcModel.updateExamBoca({ idHistory: id, ...data });
+      res
+        .status(200)
+        .json({ message: 'Examen de boca guardado correctamente' });
+    } catch (error) {
+      res.status(500).json({ error: 'Error al guardar el examen de boca' });
+    }
+  };
 }
